@@ -1,0 +1,7 @@
+check,records,action
+Rows in raw file,3734,
+Model names listed twice,4,Kept the most recently modified record
+Missing publication date,13,Dropped (cannot place on the timeline)
+Missing accessibility,838,Labelled 'Not recorded'
+Models with a training compute estimate,1430,Used for compute trends
+Rows in clean file,3719,

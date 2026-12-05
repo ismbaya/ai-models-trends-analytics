@@ -1,0 +1,111 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.4.0/schema.json",
+  "name": "45a6dd63b5f4f9d9eb7c",
+  "position": {
+    "x": 20,
+    "y": 215,
+    "z": 9000,
+    "width": 820,
+    "height": 245,
+    "tabOrder": 9000
+  },
+  "visual": {
+    "visualType": "clusteredColumnChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "models"
+                    }
+                  },
+                  "Property": "year"
+                }
+              },
+              "queryRef": "models.year",
+              "nativeQueryRef": "year"
+            }
+          ]
+        },
+        "Series": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "models"
+                    }
+                  },
+                  "Property": "access_group"
+                }
+              },
+              "queryRef": "models.access_group",
+              "nativeQueryRef": "access_group"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "models"
+                    }
+                  },
+                  "Property": "Model Count"
+                }
+              },
+              "queryRef": "models.Model Count",
+              "nativeQueryRef": "Model Count"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "objects": {
+      "labels": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Models published per year by release type'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

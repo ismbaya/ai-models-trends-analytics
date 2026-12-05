@@ -1,0 +1,2 @@
+expression DataFolder = "C:\Users\Simon Mbaya James\Documents\GitHub\ai-models-trends-analytics\data\clean\" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: f683172c-ca0f-d6d9-0615-9f4378c1ae5b

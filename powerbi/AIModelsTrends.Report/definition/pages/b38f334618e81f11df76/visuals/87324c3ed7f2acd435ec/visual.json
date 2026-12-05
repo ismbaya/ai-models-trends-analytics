@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.4.0/schema.json",
+  "name": "87324c3ed7f2acd435ec",
+  "position": {
+    "x": 20.0,
+    "y": 90,
+    "z": 4000,
+    "width": 301.0,
+    "height": 110,
+    "tabOrder": 4000
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "models"
+                    }
+                  },
+                  "Property": "Median Compute (log10 FLOP)"
+                }
+              },
+              "queryRef": "models.Median Compute (log10 FLOP)",
+              "nativeQueryRef": "Median Compute (log10 FLOP)"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

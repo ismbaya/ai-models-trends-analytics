@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.4.0/schema.json",
+  "name": "6f9c55d8773ffc5c394b",
+  "position": {
+    "x": 333.0,
+    "y": 90,
+    "z": 5000,
+    "width": 301.0,
+    "height": 110,
+    "tabOrder": 5000
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "models"
+                    }
+                  },
+                  "Property": "Max Compute (log10 FLOP)"
+                }
+              },
+              "queryRef": "models.Max Compute (log10 FLOP)",
+              "nativeQueryRef": "Max Compute (log10 FLOP)"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

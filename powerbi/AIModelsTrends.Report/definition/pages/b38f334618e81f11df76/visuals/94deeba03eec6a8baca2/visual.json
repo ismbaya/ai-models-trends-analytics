@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.4.0/schema.json",
+  "name": "94deeba03eec6a8baca2",
+  "position": {
+    "x": 646.0,
+    "y": 90,
+    "z": 6000,
+    "width": 301.0,
+    "height": 110,
+    "tabOrder": 6000
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "models"
+                    }
+                  },
+                  "Property": "Median Parameters (log10)"
+                }
+              },
+              "queryRef": "models.Median Parameters (log10)",
+              "nativeQueryRef": "Median Parameters (log10)"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

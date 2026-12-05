@@ -1,0 +1,30 @@
+table model_domains
+	lineageTag: 51ec7fa7-e1b2-da11-05b3-0224f011716a
+
+	measure 'Domain Tags' = COUNTROWS(model_domains)
+		formatString: #,0
+		displayFolder: Counts
+		lineageTag: 14b0c895-0891-9c86-a95c-b748d186ed7f
+
+	column model_id
+		dataType: string
+		summarizeBy: none
+		sourceColumn: model_id
+		lineageTag: 6298430d-8b3d-6b99-e8d4-e9446e02a4be
+
+	column domain
+		dataType: string
+		summarizeBy: none
+		sourceColumn: domain
+		lineageTag: 7f037b40-94ab-d390-9afc-4fe83c5ad68d
+
+	partition model_domains = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "model_domains.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Selected = Table.SelectColumns(Promoted, {"model_id", "domain"}),
+				    Typed = Table.TransformColumnTypes(Selected, {{"model_id", type text}, {"domain", type text}}, "en-GB")
+				in
+				    Typed

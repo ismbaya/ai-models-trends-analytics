@@ -1,0 +1,4 @@
+group,models,doublings_per_year,doubling_time_months,doubling_time_months_95ci,growth_per_year_x
+All models with a compute estimate,1341,2.01,6.0,5.6 to 6.3,4.0
+Frontier models,80,2.2,5.5,5.2 to 5.7,4.6
+Language models,765,2.49,4.8,4.6 to 5.1,5.6
