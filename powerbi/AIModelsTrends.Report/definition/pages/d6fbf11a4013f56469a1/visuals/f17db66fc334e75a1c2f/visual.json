@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.4.0/schema.json",
+  "name": "f17db66fc334e75a1c2f",
+  "position": {
+    "x": 520.8,
+    "y": 90,
+    "z": 6000,
+    "width": 238.4,
+    "height": 110,
+    "tabOrder": 6000
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "models"
+                    }
+                  },
+                  "Property": "Open Weights %"
+                }
+              },
+              "queryRef": "models.Open Weights %",
+              "nativeQueryRef": "Open Weights %"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

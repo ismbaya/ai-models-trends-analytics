@@ -1,0 +1,78 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.4.0/schema.json",
+  "name": "b283e6d3507aed679544",
+  "position": {
+    "x": 850,
+    "y": 215,
+    "z": 10000,
+    "width": 410,
+    "height": 245,
+    "tabOrder": 10000
+  },
+  "visual": {
+    "visualType": "donutChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "models"
+                    }
+                  },
+                  "Property": "org_type"
+                }
+              },
+              "queryRef": "models.org_type",
+              "nativeQueryRef": "org_type"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "models"
+                    }
+                  },
+                  "Property": "Model Count"
+                }
+              },
+              "queryRef": "models.Model Count",
+              "nativeQueryRef": "Model Count"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Models by organisation type'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

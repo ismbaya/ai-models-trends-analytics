@@ -1,0 +1,3 @@
+relationship 1f602a10-1f4a-df5e-ed7d-ba14c6f00a0e
+	fromColumn: model_domains.model_id
+	toColumn: models.model_id

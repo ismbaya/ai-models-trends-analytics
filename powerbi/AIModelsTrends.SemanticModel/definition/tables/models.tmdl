@@ -1,0 +1,167 @@
+table models
+	lineageTag: f810c9e5-aed8-d32b-dc1d-c2f0ffbe3918
+
+	measure 'Model Count' = COUNTROWS(models)
+		formatString: #,0
+		displayFolder: Counts
+		lineageTag: ab9c9d46-fcf1-24bb-2c56-3dc2bf70c3b8
+
+	measure 'Frontier Models' = CALCULATE([Model Count], models[is_frontier] = "Yes")
+		formatString: #,0
+		displayFolder: Counts
+		lineageTag: bfca2cd1-6e28-55de-c0cd-c5b22d4d9791
+
+	measure 'Open Weights %' = DIVIDE(CALCULATE([Model Count], models[access_group] = "Open weights"), CALCULATE([Model Count], models[access_group] <> "Not recorded"))
+		formatString: 0.0%
+		displayFolder: Openness
+		lineageTag: f8329fd2-7171-ab29-569e-bdac9d84c253
+
+	measure 'Compute Coverage %' = DIVIDE(COUNT(models[training_compute_flop]), [Model Count])
+		formatString: 0.0%
+		displayFolder: Compute
+		lineageTag: a78aef69-7609-fd6d-4299-4cd3d90896e0
+
+	measure 'Max Compute (log10 FLOP)' = MAX(models[log10_training_compute])
+		formatString: 0.0
+		displayFolder: Compute
+		lineageTag: b63c015c-3950-a603-54e8-c70e93281657
+
+	measure 'Median Compute (log10 FLOP)' = MEDIAN(models[log10_training_compute])
+		formatString: 0.0
+		displayFolder: Compute
+		lineageTag: 796b7487-89f6-924f-deed-f43f2fd29656
+
+	measure 'Median Parameters (log10)' = MEDIAN(models[log10_parameters])
+		formatString: 0.0
+		displayFolder: Compute
+		lineageTag: 45be953d-e0a7-79b7-b13c-b786db72dd69
+
+	measure 'Max Training Cost' = MAX(models[training_cost_2023_usd])
+		formatString: $#,0
+		displayFolder: Compute
+		lineageTag: 9b1945ca-f9c9-827a-48c6-c564f16e06d5
+
+	measure 'Models Last Year' = CALCULATE([Model Count], models[year] = MAX(models[year]) - 1, REMOVEFILTERS(models[year]))
+		formatString: #,0
+		displayFolder: Counts
+		lineageTag: 58eafc21-b384-4efc-9885-5585e38617b9
+
+	column model_id
+		dataType: string
+		summarizeBy: none
+		sourceColumn: model_id
+		lineageTag: a8b8c27a-ea37-df58-038c-1ce667d22a01
+
+	column model
+		dataType: string
+		summarizeBy: none
+		sourceColumn: model
+		lineageTag: 0f37b406-18b2-b719-ba66-05bc4b649e55
+
+	column organisation
+		dataType: string
+		summarizeBy: none
+		sourceColumn: organisation
+		lineageTag: 69fdb12b-853b-04be-371b-17d480815bfe
+
+	column publication_date
+		dataType: dateTime
+		formatString: dd mmm yyyy
+		summarizeBy: none
+		sourceColumn: publication_date
+		lineageTag: 572f6086-ad85-c2e3-4bdf-c7ea7914aa82
+
+	column year
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: year
+		lineageTag: 51a665a4-4ded-272d-bb52-d58780734d53
+
+	column primary_domain
+		dataType: string
+		summarizeBy: none
+		sourceColumn: primary_domain
+		lineageTag: 863788d8-c0dc-dc38-5663-6d157f42e6dc
+
+	column country
+		dataType: string
+		summarizeBy: none
+		sourceColumn: country
+		lineageTag: cf87e2f3-0cf7-b729-4499-ab86d075b55c
+
+	column org_type
+		dataType: string
+		summarizeBy: none
+		sourceColumn: org_type
+		lineageTag: 9a112903-8642-2c1d-1f78-55ce3e2eb78e
+
+	column access_group
+		dataType: string
+		summarizeBy: none
+		sourceColumn: access_group
+		lineageTag: a2a08287-bbfe-d742-97ce-9794cbe3fa6b
+
+	column accessibility
+		dataType: string
+		summarizeBy: none
+		sourceColumn: accessibility
+		lineageTag: cd8cdff8-e289-a188-5466-e23ab51ec480
+
+	column is_frontier
+		dataType: string
+		summarizeBy: none
+		sourceColumn: is_frontier
+		lineageTag: a67abf43-fcd2-ea85-0d19-ff54a7ba3526
+
+	column is_notable
+		dataType: string
+		summarizeBy: none
+		sourceColumn: is_notable
+		lineageTag: a4f3d8a4-ac83-751b-719d-b088b261c4bf
+
+	column confidence
+		dataType: string
+		summarizeBy: none
+		sourceColumn: confidence
+		lineageTag: 71ae1940-764a-0c97-c1ea-4ce8f4e61cf0
+
+	column parameters
+		dataType: double
+		summarizeBy: sum
+		sourceColumn: parameters
+		lineageTag: eef7570f-a587-2e56-7d9b-480a7df53066
+
+	column log10_parameters
+		dataType: double
+		summarizeBy: sum
+		sourceColumn: log10_parameters
+		lineageTag: 96f3071c-bdef-793f-8d69-b73e17185a30
+
+	column training_compute_flop
+		dataType: double
+		summarizeBy: sum
+		sourceColumn: training_compute_flop
+		lineageTag: 8d41be96-799e-fcd2-eb85-105a68a1fe74
+
+	column log10_training_compute
+		dataType: double
+		summarizeBy: sum
+		sourceColumn: log10_training_compute
+		lineageTag: 07972b64-d604-558b-0ad5-a357913c4d97
+
+	column training_cost_2023_usd
+		dataType: double
+		summarizeBy: sum
+		sourceColumn: training_cost_2023_usd
+		lineageTag: 62b8d8c8-a054-1d31-65bc-2807ef1c4515
+
+	partition models = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "models_clean.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Selected = Table.SelectColumns(Promoted, {"model_id", "model", "organisation", "publication_date", "year", "primary_domain", "country", "org_type", "access_group", "accessibility", "is_frontier", "is_notable", "confidence", "parameters", "log10_parameters", "training_compute_flop", "log10_training_compute", "training_cost_2023_usd"}),
+				    Typed = Table.TransformColumnTypes(Selected, {{"model_id", type text}, {"model", type text}, {"organisation", type text}, {"publication_date", type date}, {"year", Int64.Type}, {"primary_domain", type text}, {"country", type text}, {"org_type", type text}, {"access_group", type text}, {"accessibility", type text}, {"is_frontier", type text}, {"is_notable", type text}, {"confidence", type text}, {"parameters", type number}, {"log10_parameters", type number}, {"training_compute_flop", type number}, {"log10_training_compute", type number}, {"training_cost_2023_usd", type number}}, "en-GB")
+				in
+				    Typed

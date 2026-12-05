@@ -1,0 +1,18 @@
+year,model,organisation,training_compute_flop,log10_training_compute
+2010,RNN LM,Johns Hopkins University,5.396e+16,16.732
+2011,CNN Committee (MNIST),IDSIA,5.2e+16,16.716
+2012,Unsupervised High-level Feature Learner,Google,6e+17,17.778
+2013,DistBelief NNLM,Google,2.612736e+18,18.417
+2014,SNM-skip,Google,2.97600000001e+20,20.474
+2015,AlphaGo Fan,DeepMind,3.8e+20,20.58
+2016,GNMT,Google,6.620000000001e+21,21.821
+2017,JFT,"Google Research,Carnegie Mellon University (CMU)",8.43e+20,20.926
+2018,ResNeXt-101 32x48d,Facebook,8.74395e+21,21.942
+2019,AlphaStar,DeepMind,1.0773400001e+23,23.032
+2020,GPT-3 175B (davinci),OpenAI,3.14e+23,23.497
+2021,FLAN 137B,Google Research,2.047e+24,24.311
+2022,Minerva (540B),Google,2.7415e+24,24.438
+2023,Gemini 1.0 Ultra,Google DeepMind,5.0000000001e+25,25.699
+2024,Llama 3.1-405B,Meta AI,3.8e+25,25.58
+2025,Grok 4,xAI,5.0000000000001e+26,26.699
+2026,GPT-6 Astra,OpenAI,9.4e+26,26.973
