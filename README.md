@@ -25,6 +25,20 @@ Only 38% of models have a training compute estimate and 6% a cost estimate, so t
 - Multi-value fields ("Language,Vision,Multimodal", repeated countries) are split into bridge tables (`model_domains`, `model_countries`) and also simplified to one primary domain, one country (or "Multinational") and one organisation type per model.
 - Accessibility is grouped into open weights, API or hosted, unreleased, and not recorded.
 
+## Power BI dashboard
+
+The report is in [`powerbi/AIModelsTrends.pbix`](powerbi/AIModelsTrends.pbix) (also saved as a Power BI project, `.pbip`, in the same folder).
+
+**Releases and openness**
+
+![Releases and openness](powerbi/screens/page1-releases-and-openness.png)
+
+**Training compute**
+
+![Training compute](powerbi/screens/page2-training-compute.png)
+
+To refresh, open the .pbix, go to Transform data > Edit parameters, and set DataFolder to this repo's data\clean folder.
+
 ## How it is built
 
 | Step | Tool | Files |

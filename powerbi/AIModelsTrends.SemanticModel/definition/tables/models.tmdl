@@ -1,47 +1,47 @@
 table models
 	lineageTag: f810c9e5-aed8-d32b-dc1d-c2f0ffbe3918
 
-	measure 'Model Count' = COUNTROWS(models)
+	measure 'Model Count' = COUNTROWS('models')
 		formatString: #,0
 		displayFolder: Counts
 		lineageTag: ab9c9d46-fcf1-24bb-2c56-3dc2bf70c3b8
 
-	measure 'Frontier Models' = CALCULATE([Model Count], models[is_frontier] = "Yes")
+	measure 'Frontier Models' = CALCULATE([Model Count], 'models'[is_frontier] = "Yes")
 		formatString: #,0
 		displayFolder: Counts
 		lineageTag: bfca2cd1-6e28-55de-c0cd-c5b22d4d9791
 
-	measure 'Open Weights %' = DIVIDE(CALCULATE([Model Count], models[access_group] = "Open weights"), CALCULATE([Model Count], models[access_group] <> "Not recorded"))
+	measure 'Open Weights %' = DIVIDE(CALCULATE([Model Count], 'models'[access_group] = "Open weights"), CALCULATE([Model Count], 'models'[access_group] <> "Not recorded"))
 		formatString: 0.0%
 		displayFolder: Openness
 		lineageTag: f8329fd2-7171-ab29-569e-bdac9d84c253
 
-	measure 'Compute Coverage %' = DIVIDE(COUNT(models[training_compute_flop]), [Model Count])
+	measure 'Compute Coverage %' = DIVIDE(COUNT('models'[training_compute_flop]), [Model Count])
 		formatString: 0.0%
 		displayFolder: Compute
 		lineageTag: a78aef69-7609-fd6d-4299-4cd3d90896e0
 
-	measure 'Max Compute (log10 FLOP)' = MAX(models[log10_training_compute])
+	measure 'Max Compute (log10 FLOP)' = MAX('models'[log10_training_compute])
 		formatString: 0.0
 		displayFolder: Compute
 		lineageTag: b63c015c-3950-a603-54e8-c70e93281657
 
-	measure 'Median Compute (log10 FLOP)' = MEDIAN(models[log10_training_compute])
+	measure 'Median Compute (log10 FLOP)' = MEDIAN('models'[log10_training_compute])
 		formatString: 0.0
 		displayFolder: Compute
 		lineageTag: 796b7487-89f6-924f-deed-f43f2fd29656
 
-	measure 'Median Parameters (log10)' = MEDIAN(models[log10_parameters])
+	measure 'Median Parameters (log10)' = MEDIAN('models'[log10_parameters])
 		formatString: 0.0
 		displayFolder: Compute
 		lineageTag: 45be953d-e0a7-79b7-b13c-b786db72dd69
 
-	measure 'Max Training Cost' = MAX(models[training_cost_2023_usd])
+	measure 'Max Training Cost' = MAX('models'[training_cost_2023_usd])
 		formatString: $#,0
 		displayFolder: Compute
 		lineageTag: 9b1945ca-f9c9-827a-48c6-c564f16e06d5
 
-	measure 'Models Last Year' = CALCULATE([Model Count], models[year] = MAX(models[year]) - 1, REMOVEFILTERS(models[year]))
+	measure 'Models Last Year' = CALCULATE([Model Count], 'models'[year] = MAX('models'[year]) - 1, REMOVEFILTERS('models'[year]))
 		formatString: #,0
 		displayFolder: Counts
 		lineageTag: 58eafc21-b384-4efc-9885-5585e38617b9
