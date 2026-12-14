@@ -37,7 +37,7 @@ The report is in [`powerbi/AIModelsTrends.pbix`](powerbi/AIModelsTrends.pbix) (a
 
 ![Training compute](powerbi/screens/page2-training-compute.png)
 
-To refresh, open the .pbix, go to Transform data > Edit parameters, and set DataFolder to this repo's data\clean folder.
+To refresh, open the .pbix, go to Transform data > Edit parameters, and set DataFolder to the data\clean folder wherever you cloned this repo, ending with a backslash. It ships set to `C:\PortfolioData\ai-models-trends-analytics\data\clean\`.
 
 ## How it is built
 

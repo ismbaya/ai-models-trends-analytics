@@ -64,5 +64,5 @@ tables = [{"name": T, "csv": "models_clean.csv", "columns": cols},
           {"name": D, "csv": "model_domains.csv", "columns": dom_cols}]
 pb.build(ROOT / "powerbi", "AIModelsTrends", tables, measures, pages,
          relationships=[(D, "model_id", T, "model_id")],
-         data_folder=r"C:\PortfolioData\Documents\GitHub\ai-models-trends-analytics\data\clean" + "\\")
+         data_folder=r"C:\PortfolioData\ai-models-trends-analytics\data\clean" + "\\")
 print("Power BI project written")
